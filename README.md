@@ -11,7 +11,7 @@ ferramenta web de transparência sobre os rendimentos da dívida.
 > atas do Copom registram a decisão do Comitê, **sem votos nominais**;
 > discursos de diretores têm autor assinado, mas falar de um tema não é
 > votar por ele (ver `notebooks/06_documentos.ipynb` e `07_discursos.ipynb`).
-> *Revisão do usuário em 8/11/2026: recorte aprovado; a leitura "falar ≠
+> *Revisão em 8/11/2026: recorte aprovado; a leitura "falar !=
 > defender" está mantida **com revisão mais detalhada marcada para depois**.*
 
 ---
@@ -332,7 +332,7 @@ frases — **911 trechos citáveis** com autor, data e título
 - **limitação:** slides de divulgação geram ruído (números de gráfico viram
   "frases") — a leitura é humana; 1 discurso do foco não contém nenhum tema.
 
-**Revisão do usuário (8/11/2026):** recorte aprovado; leitura "falar ≠
+**Revisão (8/11/2026):** recorte aprovado; leitura "falar !=
 defender" mantida com marcação de **revisão mais detalhada posterior**;
 ruído de slide aceito como limitação **com a lista entregue para
 conferência** (abaixo); coleta de ofícios/Congresso/manifestos segue como
