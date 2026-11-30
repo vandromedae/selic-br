@@ -105,9 +105,9 @@ class TestValidacaoBndes:
         assert val.loc[2025, "ex_swap_bndes"] == pytest.approx(8.7, abs=.05)
 
     def test_desvio_maximo_dentro_da_tolerancia(self, val):
-        # maior desvio observado: 0,04 p.p. (2025 ex-swaps: 8,74 vs 8,7).
-        # O README diz "≤ 0,03 p.p." — divergência de texto conhecida,
-        # tolerância do teste em 0,05 p.p. até decisão sobre o README.
+        # maior desvio observado: 0,04 p.p. (2025 ex-swaps: 8,74 vs 8,7);
+        # README/app/notebook 00 publicam "≤ 0,04 p.p." (corrigido em
+        # 30/11/2026 — antes dizia "≤ 0,03"). Tolerância do teste: 0,05.
         dev_com = (val.juros_pib_calc - val.juros_pib_bndes).abs().max()
         dev_ex = (val.ex_swap_calc - val.ex_swap_bndes).abs().max()
         assert max(dev_com, dev_ex) <= 0.05

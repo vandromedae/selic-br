@@ -47,7 +47,7 @@ def visao_geral(d) -> None:
     st.plotly_chart(fig_juros_swaps(d), width="stretch")
     st.markdown(
         "**Validação BNDES** — o cálculo próprio reproduz o Estudo BNDES 67/2026 "
-        "com desvio ≤ 0,03 p.p. (ver notebook 00 ou a tabela na parte inferior):"
+        "com desvio ≤ 0,04 p.p. (ver notebook 00 ou a tabela na parte inferior):"
     )
     st.dataframe(d["validacao_bndes"], width="stretch", hide_index=True)
 
@@ -272,7 +272,7 @@ def fontes() -> None:
 4. **{ANO_CORTE} é ano incompleto** nas séries de fluxo — o app o exclui dos
    gráficos anuais fechados e avisa.
 5. Swaps: `juros_ex_swap = juros + resultado_caixa` (prejuízo do BCB aumenta
-   juros; ganho reduz) — validado contra BNDES 67/2026 (desvio ≤ 0,03 p.p.).
+   juros; ganho reduz) — validado contra BNDES 67/2026 (desvio ≤ 0,04 p.p.).
 6. **Juro real por subtração simples** ("Selic − IPCA 12m"/"Selic − Focus"):
    aproximação de Fisher com erro típico **+0,3 p.p.** (até ~1,5 p.p. nos
    picos) — a régua de mercado e a das alegações verificadas. As colunas

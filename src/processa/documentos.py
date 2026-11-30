@@ -1258,7 +1258,7 @@ def verificacao_bresser() -> pd.DataFrame:
                f"SGS 432 ({selic_data:%d/%m/%Y}) + Focus "
                f"({focus_data:%d/%m/%Y})",
                "proposta normativa, não projeção — o consenso Focus para "
-               "2027 está em 13,04%", "% a.a."),
+               "2027 está em 12,78%", "% a.a."),
         _linha("Meta de inflação de 3%", "3,0", "3,0",
                "CMN (meta vigente)", "confere", "%"),
         _linha("Venda de reservas para conter a saída de estrangeiros",

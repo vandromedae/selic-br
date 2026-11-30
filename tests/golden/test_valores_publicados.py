@@ -116,9 +116,9 @@ class TestExpoentesExternos:
             40.2, abs=0.1)
 
     def test_focus_selic_2027(self):
-        # Última mediana versionada (13/11/2026): 12,78% — o README L463
-        # e a linha de status em documentos.py dizem "13,04%" (valor
-        # antigo, divergência conhecida; não alterar sem aprovação).
+        # Última mediana versionada (13/11/2026): 12,78% — o valor
+        # publicado no README L463 e na linha de status de documentos.py
+        # (corrigido de "13,04%" em 30/11/2026).
         foc = pd.read_parquet("dados/processado/focus_anuais.parquet")
         fsel = foc[(foc.indicador == "Selic") & (foc.data_referencia == 2027)
                    & (foc.base_calculo == 0)].sort_values("data_pesquisa")

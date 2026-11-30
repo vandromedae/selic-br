@@ -178,7 +178,12 @@ def processar() -> pd.DataFrame:
             "periodo_rotulo": row.get("D3N"),
             "taxa_pct": valor,
         })
-    df = pd.DataFrame(regs).sort_values("data").reset_index(drop=True)
+    df = pd.DataFrame(regs)
+    # check antes do sort: payload vazio não tem coluna "data" e o
+    # sort_values daria KeyError mascarando o problema (regressão)
+    if df.empty:
+        raise ValueError("Desemprego: nenhuma linha válida no payload")
+    df = df.sort_values("data").reset_index(drop=True)
     df["unidade"] = "% (3 meses móveis)"
     return salvar_parquet(df, "desemprego")
 
@@ -274,15 +279,18 @@ def processar_ipca_grupos() -> pd.DataFrame:
                     "categoria_nome": nome,
                     "nivel": _nivel_ipca(nome),
                 })
-    df = pd.DataFrame(regs).sort_values(
+    df = pd.DataFrame(regs)
+    # check antes do sort: payload vazio sem colunas -> KeyError no
+    # sort_values em vez de ValueError claro (regressão)
+    if df.empty:
+        raise ValueError("IPCA por grupos: nenhuma linha")
+    df = df.sort_values(
         ["data", "categoria_codigo", "variavel"]
     ).reset_index(drop=True)
 
     # Falha ruidosa: a série tem 170+ meses, 9 grupos, 18+ subgrupos e o
     # peso dos grupos soma 100 em todo mês. Um "..." silencioso ou uma
     # mudança de classificação não pode virar análise incompleta.
-    if df.empty:
-        raise ValueError("IPCA por grupos: nenhuma linha")
     dup = df.duplicated(["data", "categoria_codigo", "variavel"])
     if dup.any():
         raise ValueError(f"IPCA por grupos: {int(dup.sum())} duplicatas")
@@ -379,11 +387,14 @@ def processar_mercado_trabalho() -> pd.DataFrame:
             "valor": valor,
             "unidade": row.get("MN", ""),
         })
-    df = pd.DataFrame(regs).sort_values(
-        ["variavel", "data"]).reset_index(drop=True)
-
+    df = pd.DataFrame(regs)
+    # check antes do sort: payload vazio sem colunas -> KeyError no
+    # sort_values em vez de ValueError claro (regressão)
     if df.empty:
         raise ValueError("Mercado de trabalho: nenhuma linha")
+    df = df.sort_values(
+        ["variavel", "data"]).reset_index(drop=True)
+
     dup = df.duplicated(["data", "variavel"])
     if dup.any():
         raise ValueError(

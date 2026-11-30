@@ -460,7 +460,7 @@ Resende. O que ele acrescenta é o endosso explícito, a formulação como
 | Ajuste fiscal | ~4% do PIB | 4,25% | confere (≈) — conta estática (12,68 − 7,5) × DBGG/PIB; a incidência "só rentistas" não é testada |
 | Rentistas capturam 5% do PIB | 5% | 5,2% (média 2012–25) / 5,4% (acumulado, R$ 5,98 tri) / 6,91% (2025) | **magnitude compatível com o total**; como residual "não explicado", não é medível — 5% seria quase todo o juro total |
 | 40% dos títulos do governo **negociados na Bolsa** com estrangeiros | 40% | NTN-F: 41,8% (jun/26) / 40,2% (set/26); LTN: 26,4%; estoque total: 10,0% (jun/26) / 9,6% (set/26) | **compatível com o NTN-F** — o prefixado longo negociado na B3; não com o conjunto NTN-F+LTN (31,3% em set/26) nem com o estoque total (10,0% em jun/26); a base "negociados na Bolsa" não está especificada |
-| Selic a 7,5% em 12 meses | 7,5% | atual 13,75%; Focus 2027 = 13,04% | **proposta normativa**, não projeção |
+| Selic a 7,5% em 12 meses | 7,5% | atual 13,75%; Focus 2027 = 12,78% | **proposta normativa**, não projeção |
 | Meta de inflação | 3,0% | 3,0% | confere |
 | Venda de reservas | — | — | proposta sem série no catálogo — não testável |
 | Efeito neofisheriano (Cochrane) | — | — | posição teórica — não testada no projeto |
@@ -708,7 +708,7 @@ identificação banco a banco é sigilo (Requerimento 696/2019 negado);
 
 Os dados próprios reproduzem o Estudo BNDES nº 67/2026 (*"Atualizando a
 decomposição do pagamento de juros nominais, 2002–2025"*) a partir das séries
-brutas, com desvio ≤ 0,03 p.p. em todas as células: 2024 juros 8,07% PIB
+brutas, com desvio ≤ 0,04 p.p. em todas as células: 2024 juros 8,07% PIB
 (BNDES 8,1) / ex-swaps 7,08% (7,1); 2025 7,91% (7,9) / 8,74% (8,7);
 swaps +0,98 p.p. (2024) e −0,83 p.p. (2025).
 
