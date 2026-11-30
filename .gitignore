@@ -5,6 +5,12 @@ __pycache__/
 .venv/
 venv/
 
+# Testes (pytest / coverage)
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
 # Jupyter
 .ipynb_checkpoints/
 

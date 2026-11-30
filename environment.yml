@@ -23,3 +23,7 @@ dependencies:
   - python-calamine  # ler os .xls da CVM (investimento estrangeiro)>=6,<7
   - streamlit>=1.51,<2  # "width" de gráficos/tabelas (use_container_width saiu pós-1.50)
   - pip
+  # suíte de testes (plano em TESTES_PLANO.md)
+  - pytest>=8,<10
+  - pytest-cov>=6,<8
+  - responses>=0.25,<1  # mock HTTP dos extratores (testes offline)
