@@ -276,7 +276,7 @@ não "falsa".
 incorporada em 11/11/2026 ao rerodar o extrator). Decisão da 282ª:
 **manutenção da Selic em 13,75% a.a.**
 
-**O que o índice faz:** inventário de **1.103 trechos citáveis** por tema
+**O que o índice faz:** inventário de **1.133 trechos citáveis** por tema
 (regex → frase ± contexto, com nº da ata e data) — `dados/processado/
 copom_trechos.parquet`, regenerável com
 `PYTHONPATH=. python -m src.processa.atas_copom`.
@@ -284,7 +284,7 @@ copom_trechos.parquet`, regenerável com
 **Achados principais (argumentos escritos, não intenção):**
 - **2021–22 (aperto 2,00% → 13,75%):** dominam câmbio, mercado financeiro e
   surpresa inflacionária — reação a choques e desancoragem;
-- **2023–25:** *risco fiscal* sobe de 15 → 27 frases/ano e *credibilidade*
+- **2023–25:** *risco fiscal* sobe de 21 → 28 frases/ano e *credibilidade*
   de 1 → 44; no topo de 15% (ata 271, 18/6/2025): "a desancoragem das
   expectativas é um fator de desconforto comum a todos os membros";
 - **Silêncios documentam:** "swap" aparece **0 vezes** nas 47 atas;
@@ -308,7 +308,7 @@ JS (`GET /api/servico/sitebcb/discursos?ano=YYYY`, ver docstring do extrator).
 Diretor) ou divulgação de Relatório → **46 discursos** com texto extraído.
 
 **O que o índice faz:** as **mesmas regex das atas** (`ac.TEMAS`) localizam
-frases — **911 trechos citáveis** com autor, data e título
+frases — **926 trechos citáveis** com autor, data e título
 (`dados/processado/discursos_trechos.parquet`), regenerável com
 `PYTHONPATH=. python -m src.processa.discursos`.
 
@@ -322,8 +322,8 @@ frases — **911 trechos citáveis** com autor, data e título
   (diretor de Política Econômica 2022–2025, economista-chefe do Itaú a partir
   de 1/7/2026; conferido em busca externa — CV do BCB e anúncio do banco);
 - **dois corpora, dois públicos:** discursos concentram *risco externo*
-  (32% vs 21%) e *mercado financeiro* (23% vs 17%); atas concentram
-  *risco fiscal* (11% vs 2%) e *credibilidade* (10% vs 2%);
+  (31% vs 20%) e *mercado financeiro* (24% vs 19%); atas concentram
+  *risco fiscal* (11% vs 3%) e *credibilidade* (10% vs 2%);
 - **juro real ex ante aparece ~10× mais nos discursos** (1,0% vs 0,1%): a
   discussão de prêmio real (o "Taylor +6 p.p." de P1/P5) **ocorre nas
   apresentações, não nas atas** — com trechos citáveis de Kanczuk
@@ -340,7 +340,7 @@ conferência** (abaixo); coleta de ofícios/Congresso/manifestos segue como
 
 ### Ruídos e formato — listas para conferência manual
 
-Regras calibradas nos 911 trechos / 46 discursos, geradas por
+Regras calibradas nos 926 trechos / 46 discursos, geradas por
 `PYTHONPATH=. python -m src.processa.discursos` — **conferidas em
 12/11/2026**: a lista de ruídos veio **integrais de ruído** (títulos e
 números de gráfico, como a régua previa) e a de formato foi **aprovada
