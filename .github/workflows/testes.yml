@@ -1,0 +1,63 @@
+# CI do juros_e_divida (plano: TESTES_PLANO.md, Fase 7).
+#
+#   testes-offline  → a cada push/PR: suíte padrão (offline + golden +
+#                     figuras + app, ~20 s) com gate de cobertura do
+#                     alvo src/extratores/base.py ≥ 90%.
+#   testes-mensal   → dia 1: executa os 10 notebooks (nbconvert) e o
+#                     smoke real de cada fonte (BCB/Tesouro/IBGE/Copom/
+#                     CVM/RMD) para detectar bit-rot de API.
+#
+# A suíte padrão não usa a rede nem roda notebooks pesados: quem quiser
+# tudo localmente roda `pytest` (padrão), `pytest -m lento` e `pytest -m rede`.
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 1 * *"   # dia 1, 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  testes-offline:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: juros_divida
+          environment-file: environment.yml
+          auto-activate-base: false
+
+      - name: pytest (offline + golden + figuras + app)
+        shell: bash -el {0}
+        run: >
+          pytest --cov=src.extratores.base --cov-report=term
+          --cov-fail-under=90
+
+  testes-mensal:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: juros_divida
+          environment-file: environment.yml
+          auto-activate-base: false
+
+      # reescreve viz/figs/*.png (o próprio notebook rodando) — no runner
+      # efêmero isso é gratuito e pega bit-rot de código/dados
+      - name: notebooks (nbconvert --execute)
+        shell: bash -el {0}
+        run: pytest -m lento
+
+      - name: smoke real das fontes (rede)
+        shell: bash -el {0}
+        run: pytest -m rede

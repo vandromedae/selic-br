@@ -763,6 +763,9 @@ scripts/           gera_nb08.py e gera_nb09.py (geradores; sobrescrevem o notebo
 dados/             bruto (cache) / processado (parquet)
 viz/figs/          PNG das figuras dos notebooks
 app/               ferramenta web (Streamlit)
+tests/             suíte pytest: unit / processa / extratores / golden /
+                   notebooks (figuras) / app (AppTest) / viz
+.github/           CI: suíte offline a cada push + job mensal (lento + rede)
 environment.yml    ambiente conda "juros_divida"
 ```
 
@@ -814,6 +817,34 @@ nova transferência. Cada coleta registra `<arquivo>.meta.json` com
 `fonte`, `url`, `data_coleta`, `identificador_publicacao`, `hash_sha256`
 (+ `etag`/`last_modified` brutos para a revalidação). As CLIs aceitam
 `--cache` e `--force`.
+
+## Como rodar os testes
+
+A suíte (plano em `TESTES_PLANO.md`) é **offline** e roda em ~20 s na raiz
+do repositório, com o ambiente `juros_divida` ativo:
+
+```bash
+pytest                 # padrão: tudo menos `rede` e `lento` (~20 s, offline)
+pytest -m golden       # só os invariantes dos dados versionados
+pytest -m lento        # nbconvert --execute dos 10 notebooks (~45 s) —
+                       # reescreve viz/figs/*.png (é o próprio notebook rodando)
+pytest -m rede         # smoke real de cada fonte (BCB/Tesouro/IBGE/Copom/CVM/RMD)
+pytest --cov=src.extratores.base --cov-report=term-missing   # alvo ≥ 90%
+```
+
+Regras de processo:
+
+- **Todo bug novo entra primeiro como teste de regressão**: reproduzir em
+  teste, corrigir, e deixar o teste fixado.
+- Os testes de unidade não gravam nem tocam `dados/`; os golden tests leem
+  os parquets/CSVs/`.txt` **versionados** em modo somente-leitura (por isso
+  os 46 textos extraídos dos discursos estão no git — os PDFs de 120 MB
+  continuam ignorados).
+- Números publicados no README, no app e nos notebooks só mudam com
+  aprovação explícita.
+- CI (`.github/workflows/testes.yml`): `testes-offline` a cada push/PR
+  (suíte padrão + cobertura de `base.py` ≥ 90%) e `testes-mensal` no dia 1
+  (executa os notebooks com `lento` + smoke `rede` das fontes).
 
 ## Limitações declaradas
 

@@ -1,0 +1,25 @@
+Paulo Picchetti Maio 2025 Política Monetária sob Incerteza XI Seminário de Política Monetária IBRE/FGV
+Incerteza Objetivo e Instrumento de Política Monetária Regra ótima que minimiza soma dos quadrados dos desvios em relação à meta: Choques aditivos Choques multiplicativos [Theil (1964) – Equivalente de Certeza] [Brainard (1967) – Gradualismo]
+Incerteza “Incerteza” tem diferentes gradações • Parâmetros do Modelo • Erros de Mensuração (variáveis não observadas) – hiato, r* • Mudanças Estruturais
+120 122 124 126 128 130 132 3.6 3.8 4.0 4.2 4.4 4.6 4.8 M8 M9 M10 M11 M12 M1 M2 M3 M4 M5 2024 2025 US 10yr Gov Bond Yield Dollar Index (DXY) Incerteza Externo: Mudança de Regime?
+Incerteza e Política Monetária Evolução da Literatura The traditional Bayesian approach to uncertainty requires that the central bank assess the joint probability distribution over all outcomes and then maximize the expected value of its objective function. But defining in any meaningful sense the probabilities of unusual, unique, or never-before-observed events-a zero nominal interest rate, the impact of information technologies, a prolonged occupation of Iraq, or the occurrence of an event like September 11-is a difficult, if not impossible, task. – Carl E. Walsh (2003)
+Brainard's result was never far from my mind when I occupied the Vice Chairman's office at the Federal Reserve [...] Still, I find these new anti-Brainard results both puzzling and troubling. Though my confidence in the conclusion has been shaken by recent research, my gut still tells me that Brainard was right in practice." In the same vein, in the words of Praet (2018) "Gradualism is not a doctrine, but a pragmatic approach that is generally suitable to situations characterized by significant uncertainty about the impact of available policy instruments. A more aggressive monetary policy response, however, is warranted when there is clear evidence of heightened risks to price stability, i.e. when it is established that the degree of inflation persistence is likely to be high and risks disanchoring inflation expectations. – Alan Blinder (1999) Evolução da Literatura Incerteza e Política Monetária
+Pesquisa FOCUS Interno: Expectativas
+Evolução das Expectativas para 2025Pesquisa FOCUS
+Pesquisa FOCUS IPCA: Evolução das Expectativas x Meta
+Pesquisa FOCUS IPCA: Evolução das Expectativas x Meta
+Pesquisa FOCUS Fiscal: Evolução das Expectativas
+Pesquisa FOCUS Aberturas IPCA: Evolução das Expectativas x Meta
+Evolução das Expectativas para 2026Pesquisa FOCUS
+Pesquisa FOCUS Aberturas IPCA: Evolução das Expectativas x Meta
+-15 -10 -5 0 5 10 15 20 13 14 15 16 17 18 19 20 21 22 23 24 25 Monitor PIB IBC-Br YoY(%) Atividade PIB: Nowcasts e Expectativas
+Atividade PIB: Expectativas por componentes
+Atividade PIB 2026: Evolução das Expectativas
+50 60 70 80 90 100 110 120 14 15 16 17 18 19 20 21 22 23 24 25 Situação Atual Expectativas Comércio Atividade Sondagens IBRE/FGV
+70 80 90 100 110 120 96 98 00 02 04 06 08 10 12 14 16 18 20 22 24 Indicador Coincidente do Ciclo Econômico Atividade ICCE IBRE-FGV/TCB
+Indicador Concidente: Componentes Atividade ICCE: Componentes I
+Atividade ICCE: Componentes II
+70 80 90 100 110 120 130 96 98 00 02 04 06 08 10 12 14 16 18 20 22 24 Indicador Antecedente do Ciclo Econômico Atividade IACE IBRE-FGV/TCB
+Atividade IACE: Componentes I
+Atividade IACE: Componentes II
+COPOM Ata da 270ª Reunião – maio 2025
