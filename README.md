@@ -1,10 +1,5 @@
 # Juros e Dívida pública — Brasil (2002–2026)
 
-> **Direitos autorais:** © 2026 Vanessa (github.com/vandromedae). **Todos os direitos reservados.**
-> Este repositório é disponibilizado publicamente como **evidência técnica**. Nenhuma licença de uso,
-> cópia, modificação ou redistribuição é concedida neste momento; licenças específicas poderão ser
-> concedidas por instrumento próprio.
-
 Análise de dados sobre **quem paga, quem recebe e o que acontece** com o
 dispêndio de juros da dívida pública federal brasileira — construída
 exclusivamente com **fontes públicas verificáveis**, e uma proposta de
@@ -866,3 +861,7 @@ Regras de processo:
 Streamlit reaproveitando `src/processa/indicadores.py` e o estilo de
 `src/viz/graficos.py`, com aba de **lacunas de transparência** (o que não é
 público e por quê). Ver `app/README.md`.
+
+
+> **Direitos autorais:** © 2026 Vanessa (github.com/vandromedae). **Todos os direitos reservados.**
+> Este repositório é disponibilizado publicamente como **evidência técnica**. Nenhuma licença de uso, cópia, modificação ou redistribuição é concedida neste momento; licenças específicas poderão ser concedidas por instrumento próprio.
