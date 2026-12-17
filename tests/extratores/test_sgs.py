@@ -70,6 +70,29 @@ class TestBaixarSerie:
         assert df.serie.unique().tolist() == ["meta_selic_copom"]
 
     @responses.activate
+    def test_304_sem_validador_contorna_sem_formato(self, sem_sleep):
+        """Anomalia real da API (16/12/2026): `formato=json` devolveu
+        304 Not Modified com corpo vazio para uma requisição SEM
+        If-None-Match/If-Modified-Since — as janelas 2018 e 2019 da série 1
+        ficaram presas nisso e derrubavam o extrator inteiro. Sem o
+        parâmetro opcional a mesma janela responde 200 com JSON idêntico;
+        o extrator deve cair para essa variação de URL e entregar os dados.
+        """
+        def _janela(request):
+            if "formato=json" in request.url:
+                return (304, {}, b"")        # corpo vazio, sem validador
+            return (200, {}, json.dumps(
+                [{"data": "02/01/2018", "valor": "3.2697"}]).encode())
+
+        responses.add_callback(responses.GET, RE_SGS, callback=_janela)
+        registros = sgs._baixar_janela(1, "01/01/2018", "31/12/2018")
+        assert registros == [{"data": "02/01/2018", "valor": "3.2697"}]
+        # a primeira requisição (com formato=json) foi feita e falhou;
+        # a segunda, sem o parâmetro, é a que respondeu
+        urls = [c.request.url for c in responses.calls]
+        assert "formato=json" in urls[0] and "formato=json" not in urls[1]
+
+    @responses.activate
     def test_resposta_vazia_falha_ruidosa(self, sem_sleep):
         """404 (série inexistente na janela) em todas as respostas: erro
         claro, não um parquet vazio."""

@@ -35,6 +35,7 @@ Rodar: PYTHONPATH=. python -m src.processa.documentos
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -152,7 +153,7 @@ DOCS: list[dict] = [
             "com ajuste fiscal de ~4% do PIB sobre rentistas; repete a "
             "equação 4,5% = 7,5% − 3% + 2% (que dá 6,5%) e o dado de 40% dos "
             "títulos negociados na Bolsa com estrangeiros — compatível com "
-            "o NTN-F (40,2% em set/26), não com o estoque total"
+            "o NTN-F ({ntnf}), não com o estoque total"
         ),
     },
     {
@@ -419,22 +420,22 @@ TRECHOS: list[dict] = [
         "tema": "proposta",
         "trecho": ("um ajuste fiscal de cerca de 4% do PIB, que afetaria "
                    "apenas os rentistas e financistas"),
-        "nota": "magnitude e incidência do ajuste — conferida em 4,25% (≈)",
+        "nota": "magnitude e incidência do ajuste — conferida em {ajuste}% (≈)",
     },
     {
         "id_doc": "bresser_lara_resende_2026",
         "tema": "tese",
         "trecho": "capturam há muitos anos 5% do PIB",
-        "nota": "estimativa de Bresser — não é o fluxo total medido (6,91%)",
+        "nota": "estimativa de Bresser — não é o fluxo total medido ({rentistas}%)",
     },
     {
         "id_doc": "bresser_lara_resende_2026",
         "tema": "risco externo",
         "trecho": ("Como cerca de 40% dos títulos do governo negociados na "
                    "Bolsa de valores pertencem a estrângeiros"),
-        "nota": ("compatível com o NTN-F (40,2% em set/26); a base "
+        "nota": ("compatível com o NTN-F ({ntnf}); a base "
                  "'negociados na Bolsa' não está especificada; o "
-                 "estoque total é 10,0% — bases diferentes; typo do "
+                 "estoque total é {estoque} — bases diferentes; typo do "
                  "original"),
     },
     {
@@ -614,13 +615,79 @@ def carrega_texto(id_doc: str) -> str:
     return p.read_text(encoding="utf-8")
 
 
+def _contexto_textos() -> dict[str, str]:
+    """Valores derivados do dado para os `{chaves}` de `DOCS.tese` e
+    `TRECHOS.nota`.
+
+    Os textos são estáticos, mas citam números que mudam a cada atualização
+    de base ("40,2% em set/26", "4,25%", "6,91%") — a mesma classe de bug
+    dos `status` digitados à mão. Em vez de reescrever prosa a cada rodada,
+    o texto cita a chave e aqui se deriva o valor do MESMO dado da
+    verificação publicada (fonte única; teste em
+    `tests/golden/test_documentos.py::TestTextosDerivadosDoDado`).
+    """
+    # NTN-F (RMD 2.8) e estoque total (RMD 2.7): não-residentes, último mês
+    det_tit = pd.read_parquet(PROCESSADO / "rmd_detentores_titulo.parquet")
+    det_tit["data"] = pd.to_datetime(det_tit.data)
+    ntnf = det_tit[(det_tit.detentor == "Não-residente")
+                   & (det_tit.titulo == "NTN-F")].sort_values("data")
+    if ntnf.empty:
+        raise ValueError("RMD 2.8 sem NTN-F de não-residentes — "
+                         "rode src.extratores.rmd")
+    u = ntnf.iloc[-1]
+    ntnf_lit = (f"{float(u.participacao) * 100:.1f}".replace(".", ",")
+                + f"% em {_mes_curto(u.data)}")
+
+    det = pd.read_parquet(PROCESSADO / "rmd_detentores.parquet")
+    det = det[det.detentor == "Não-residentes"].copy()
+    det["data"] = pd.to_datetime(det.data)
+    if det.empty:
+        raise ValueError("RMD 2.7 sem 'Não-residentes' — "
+                         "rode src.extratores.rmd")
+    u = det.sort_values("data").iloc[-1]
+    estoque_lit = (f"{float(u.participacao) * 100:.1f}".replace(".", ",")
+                   + f"% ({_mes_curto(u.data)})")
+
+    # ajuste e rentistas: a fonte única é a própria verificação publicada
+    ver = verificacao_bresser()
+    ajuste = ver.loc[ver.alegacao == "Ajuste fiscal de ~4% do PIB",
+                     "nosso_valor"].iloc[0]
+    rent = ver.loc[ver.alegacao == "Rentistas capturam 5% do PIB",
+                   "nosso_valor"].iloc[0]
+    m = re.search(r"([\d.]+) \(2025\)", str(rent))
+    if m is None:
+        raise ValueError(f"nosso_valor dos rentistas mudou de forma: {rent!r}")
+    return {
+        "ntnf": ntnf_lit,
+        "estoque": estoque_lit,
+        "ajuste": f"{float(ajuste):.2f}".replace(".", ","),
+        "rentistas": f"{float(m.group(1)):.2f}".replace(".", ","),
+    }
+
+
+def _renderiza(texto, ctx: dict[str, str]) -> str:
+    """Substitui `{ntnf}`/`{estoque}`/`{ajuste}`/`{rentistas}` no texto."""
+    if not isinstance(texto, str) or "{" not in texto:
+        return texto
+    for k, v in ctx.items():
+        texto = texto.replace("{" + k + "}", v)
+    return texto
+
+
 def indice() -> pd.DataFrame:
-    return pd.DataFrame(DOCS)
+    df = pd.DataFrame(DOCS)
+    if df.tese.str.contains("{", regex=False).any():
+        ctx = _contexto_textos()
+        df["tese"] = df.tese.map(lambda t: _renderiza(t, ctx))
+    return df
 
 
 def trechos() -> pd.DataFrame:
     """Trechos + `verbatim_ok`: a citação aparece exatamente no texto bruto?"""
     df = pd.DataFrame(TRECHOS)
+    if df.nota.str.contains("{", regex=False).any():
+        ctx = _contexto_textos()
+        df["nota"] = df.nota.map(lambda n: _renderiza(n, ctx))
     textos = {d["id"]: carrega_texto(d["id"]) for d in DOCS}
     df["verbatim_ok"] = df.apply(
         lambda r: r.trecho in textos.get(r.id_doc, ""), axis=1)
@@ -668,6 +735,21 @@ def _veredito(artigo: float, nosso: float) -> str:
     if rel <= 0.10:
         return "confere (≈)"
     return "não confere"
+
+
+_MESES_CURTO = ("jan", "fev", "mar", "abr", "mai", "jun",
+                "jul", "ago", "set", "out", "nov", "dez")
+
+
+def _mes_curto(ts) -> str:
+    """`out/26` — mês/ano de 2 dígitos no estilo do projeto.
+
+    Os campos `status` datam o próprio dado com este formato e o mês vem
+    do Timestamp medido, nunca digitado à mão (ver
+    `tests/golden/test_documentos.py::TestStatusDerivadoDoDado`).
+    """
+    ts = pd.Timestamp(ts)
+    return f"{_MESES_CURTO[ts.month - 1]}/{ts.year % 100:02d}"
 
 
 def _ultimo(sg: pd.DataFrame, serie: str) -> tuple[pd.Timestamp, float]:
@@ -1185,6 +1267,19 @@ def verificacao_bresser() -> pd.DataFrame:
     ntnf_jun, ntnf_ult, ntnf_data = _nr_titulo("NTN-F")
     ltn_jun, ltn_ult, _ = _nr_titulo("LTN")
 
+    # conjunto NTN-F+LTN: participação dos não-residentes no estoque dos
+    # dois prefixados somados (é a única leitura do "40%" que inclui o LTN;
+    # o NTN-F sozinho é o prefixado longo negociado na B3)
+    _nfl = det_tit[det_tit.titulo.isin(["NTN-F", "LTN"])]
+    _nfl_ult = _nfl[_nfl.data == _nfl.data.max()]
+    if set(_nfl_ult.titulo) < {"NTN-F", "LTN"}:
+        raise ValueError(
+            "RMD 2.8 sem NTN-F e LTN no último mês — rode src.extratores.rmd")
+    nfl_nr = float(
+        _nfl_ult.loc[_nfl_ult.detentor == "Não-residente", "valor_bi"].sum())
+    nfl_pct = nfl_nr / float(_nfl_ult.valor_bi.sum()) * 100
+    nfl_data = pd.Timestamp(_nfl_ult.data.max())
+
     # Selic atual e consenso Focus para 2027 (a proposta é 7,5% em 12 meses)
     sel = _serie("meta_selic_copom")
     selic_atual = float(sel.valor.iloc[-1])
@@ -1197,6 +1292,8 @@ def verificacao_bresser() -> pd.DataFrame:
         raise ValueError("Focus Selic 2027 ausente — rode src.extratores.focus")
     focus_2027 = float(fsel.media.iloc[-1])
     focus_data = pd.Timestamp(fsel.data_pesquisa.iloc[-1])
+    # vírgula decimal no status (estilo do projeto); o valor é o medido
+    focus_2027_txt = f"{focus_2027:.2f}".replace(".", ",")
 
     def _linha(aleg, artigo, nosso, fonte, status, unidade=""):
         return {"alegacao": aleg, "artigo": artigo, "nosso_valor": nosso,
@@ -1243,22 +1340,25 @@ def verificacao_bresser() -> pd.DataFrame:
                "total", "% do PIB"),
         _linha("40% dos títulos do governo negociados na Bolsa com "
                "estrangeiros", "40",
-               f"NTN-F: {ntnf_jun:.1f} (jun/26) | {ntnf_ult:.1f} "
+               f"NTN-F: {ntnf_jun:.1f} ({_mes_curto(MES)}) | "
+               f"{ntnf_ult:.1f} "
                f"({ntnf_data:%m/%Y}); LTN: {ltn_jun:.1f} | {ltn_ult:.1f}; "
                f"estoque total: {nr_jun_pct:.1f} | {nr_ult_pct:.1f}",
                "RMD 2.8 (estoque da DPMFi por título, não-residentes); "
                "RMD 2.7 (estoque total)",
-               "compatível com o NTN-F — 40,2% em set/26, o prefixado "
+               f"compatível com o NTN-F — {ntnf_ult:.1f}% em "
+               f"{_mes_curto(ntnf_data)}, o prefixado "
                "longo negociado na B3; não com o conjunto NTN-F+LTN "
-               "(31,3% em set/26) nem com o estoque total (10,0% em "
-               "jun/26); a base 'negociados na Bolsa' não está "
-               "especificada", "%"),
+               f"({nfl_pct:.1f}% em {_mes_curto(nfl_data)}) nem com o "
+               f"estoque total ({nr_ult_pct:.1f}% em "
+               f"{_mes_curto(nr_ult_data)}); a base 'negociados na Bolsa' "
+               "não está especificada", "%"),
         _linha("Selic tenderá a 7,5% em 12 meses", "7,5",
                f"atual {selic_atual:.2f} | Focus 2027 {focus_2027:.2f}",
                f"SGS 432 ({selic_data:%d/%m/%Y}) + Focus "
                f"({focus_data:%d/%m/%Y})",
                "proposta normativa, não projeção — o consenso Focus para "
-               "2027 está em 12,78%", "% a.a."),
+               f"2027 está em {focus_2027_txt}", "% a.a."),
         _linha("Meta de inflação de 3%", "3,0", "3,0",
                "CMN (meta vigente)", "confere", "%"),
         _linha("Venda de reservas para conter a saída de estrangeiros",

@@ -94,20 +94,27 @@ def val():
 
 class TestValidacaoBndes:
     def test_celulas_publicadas(self, val):
-        # README: 2024 8,07 (8,1) / 7,08 (7,1); 2025 7,91 (7,9) / 8,74 (8,7)
+        # README: 2024 8,07 (8,1) / 7,08 (7,1); 2025 7,86 (7,9) / 8,69 (8,7)
+        # A célula de 2025 mudou em 16/12/2026: o SGS 4380 (PIB nominal,
+        # IBGE) revisou 2025 para cima em 0,62% (soma mensal 12.738.565,6
+        # -> 12.817.533,0 R$ mi) e o denominador derrubou a razão de 7,91
+        # para 7,86. O Estudo BNDES 67/2026 usava o PIB pré-revisão; o
+        # desvio continua dentro da tolerância publicada (<= 0,04 p.p.).
         assert val.loc[2024, "juros_pib_calc"] == pytest.approx(8.07, abs=.005)
         assert val.loc[2024, "juros_pib_bndes"] == pytest.approx(8.1, abs=.05)
         assert val.loc[2024, "ex_swap_calc"] == pytest.approx(7.08, abs=.005)
         assert val.loc[2024, "ex_swap_bndes"] == pytest.approx(7.1, abs=.05)
-        assert val.loc[2025, "juros_pib_calc"] == pytest.approx(7.91, abs=.005)
+        assert val.loc[2025, "juros_pib_calc"] == pytest.approx(7.86, abs=.005)
         assert val.loc[2025, "juros_pib_bndes"] == pytest.approx(7.9, abs=.05)
-        assert val.loc[2025, "ex_swap_calc"] == pytest.approx(8.74, abs=.005)
+        assert val.loc[2025, "ex_swap_calc"] == pytest.approx(8.69, abs=.005)
         assert val.loc[2025, "ex_swap_bndes"] == pytest.approx(8.7, abs=.05)
 
     def test_desvio_maximo_dentro_da_tolerancia(self, val):
-        # maior desvio observado: 0,04 p.p. (2025 ex-swaps: 8,74 vs 8,7);
-        # README/app/notebook 00 publicam "≤ 0,04 p.p." (corrigido em
-        # 30/11/2026 — antes dizia "≤ 0,03"). Tolerância do teste: 0,05.
+        # maior desvio observado: 0,04 p.p. (2025 com swap: 7,86 vs 7,9,
+        # após a revisão do PIB de 2025 — antes era 8,74 vs 8,7 em 2025
+        # ex-swaps); README/app/notebook 00 publicam "≤ 0,04 p.p."
+        # (corrigido em 30/11/2026 — antes dizia "≤ 0,03"). Tolerância
+        # do teste: 0,05.
         dev_com = (val.juros_pib_calc - val.juros_pib_bndes).abs().max()
         dev_ex = (val.ex_swap_calc - val.ex_swap_bndes).abs().max()
         assert max(dev_com, dev_ex) <= 0.05
@@ -147,6 +154,8 @@ class TestConvencaoSgs:
     def test_identidade_nominal_igual_juros_mais_primario(self, piv):
         resid = (piv.nominal_pib_12m - piv.juros_pib_12m
                  - piv.primario_pib_12m).abs()
-        assert resid.notna().sum() == 287
+        # 288 meses (nov/2002 a out/2026): o mês novo da atualização de
+        # 16/12/2026 entrou sem quebrar a identidade
+        assert resid.notna().sum() == 288
         # resíduo máximo 0,01 p.p. (arredondamento das séries publicadas)
         assert resid.max() <= 0.01 + 1e-6

@@ -49,14 +49,72 @@ def _salvar_id(anexo_id: int, url: str) -> None:
     ESTADO.write_text(json.dumps({"ids": [anexo_id], "url": url}, ensure_ascii=False))
 
 
-def _location(url: str) -> str | None:
-    try:
-        r = requests.head(url, headers=_UA, allow_redirects=False, timeout=30)
+def _location(url: str, *, tentar_head: bool = True) -> str | None:
+    """URL de download por trás de um id do thot, ou None.
+
+    O thot passou a responder `405 Method Not Allowed` (`allow: GET`) para
+    `HEAD` — observado em 16/12/2026, e com isso a descoberta do anexo do
+    RMD falhava com "nenhum anexo novo" mesmo com publicação disponível. Em
+    405 o fallback é um `GET` com `allow_redirects=False`: o redirect é
+    lido no cabeçalho `Location` e a conexão é fechada antes de qualquer
+    corpo (o ZIP tem megas; só queremos a URL).
+
+    `tentar_head=False` pula o HEAD e vai direto ao GET — a sonda chama
+    isso centenas de vezes e o HEAD do thot está morto, então manter o
+    HEAD aqui custaria duas requisições por id.
+    """
+    if tentar_head:
+        try:
+            r = requests.head(url, headers=_UA, allow_redirects=False,
+                              timeout=30)
+        except requests.RequestException:
+            return None
         if r.status_code in (301, 302, 303, 307, 308):
             return r.headers.get("Location")
+        if r.status_code != 405:
+            return None  # 200/404/etc.: sem redirect, não há URL a devolver
+    try:
+        g = requests.get(url, headers=_UA, allow_redirects=False, timeout=30,
+                         stream=True)
     except requests.RequestException:
         return None
-    return None
+    try:
+        if g.status_code in (301, 302, 303, 307, 308):
+            return g.headers.get("Location")
+        return None
+    finally:
+        g.close()
+
+
+# Varredura de ids acima do último anexo conhecido (quando a página do RMD
+# não responde). Os ids do thot são cronológicos, mas intercalam publicações
+# de outras áreas: entre o RMD de set/26 (29569) e o de out/26 (29772) há
+# 203 ids — por isso a janela precisa passar do espaçamento mensal e a
+# parada só pode vir depois de SONDA_FOLGA ids seguidos sem RMD.
+SONDA_JANELA = 600
+SONDA_FOLGA = 300
+
+
+def _sonda_anexo(base: int) -> tuple[int, str] | None:
+    """Sonda ids a partir de `base` e devolve o último anexo RMD achado.
+
+    Varre de base para frente, sem HEAD (GET direto), parando assim que
+    acumula SONDA_FOLGA ids seguidos sem RMD depois de um acerto. Se não
+    há acerto nenhum, varre a janela toda e devolve None.
+    """
+    melhor: tuple[int, str] | None = None
+    sem_rmd = 0
+    for pid in range(base, base + SONDA_JANELA):
+        loc = _location(THOT.format(id=pid), tentar_head=False)
+        nome = unquote(loc).lower() if loc else ""
+        if ".zip" in nome and "anexo" in nome and "rmd" in nome:
+            melhor = (pid, loc)
+            sem_rmd = 0
+        else:
+            sem_rmd += 1
+            if melhor and sem_rmd >= SONDA_FOLGA:
+                break
+    return melhor
 
 
 def descobrir_anexo() -> tuple[int, str]:
@@ -71,16 +129,9 @@ def descobrir_anexo() -> tuple[int, str]:
     except Exception:
         pass
 
-    # 2) sonda de ids acima do último conhecido (portal em manutenção)
+    # 2) sonda de ids acima do último conhecido (página fora do ar)
     base = max(_ids_conhecidos() or [29569])
-    melhor: tuple[int, str] | None = None
-    for pid in range(base, base + 120):
-        loc = _location(THOT.format(id=pid))
-        if not loc:
-            continue
-        nome = unquote(loc).lower()
-        if ".zip" in nome and "anexo" in nome and "rmd" in nome:
-            melhor = (pid, loc)
+    melhor = _sonda_anexo(base)
     if melhor:
         return melhor
     if _ids_conhecidos():

@@ -17,9 +17,33 @@ INICIO = 2002  # janela da análise
 
 
 def _baixar_janela(codigo: int, ini: str, fim: str) -> list[dict]:
+    """Baixa uma janela da série, contornando a anomalia de 304 da API.
+
+    Anomalia observada em 16/12/2026 (documentada — não é retry às cegas):
+    para URLs com `formato=json` a API do SGS devolveu **304 Not Modified
+    com corpo vazio**, embora o cliente não envie If-None-Match nem
+    If-Modified-Since. As janelas 01/01/2018–31/12/2018 e 2019 da série 1
+    ficaram presas nisso (`x-cache: CONFIG_NOCACHE`, 4 tentativas iguais) e
+    derrubavam o extrator inteiro no meio da coleta. Sem o parâmetro
+    opcional `formato=json`, a mesma janela responde 200 com JSON byte a
+    byte idêntico (conferido nas duas janelas). Por isso a ordem é:
+    primeiro a URL documentada, e só se ela falhar, a mesma URL sem o
+    parâmetro opcional.
+    """
     url = API.format(codigo=codigo, ini=ini, fim=fim)
-    # 404 = "Value(s) not found": janela anterior ao início da série
-    return get_json(url, ignorar_404=True)
+    try:
+        # 404 = "Value(s) not found": janela anterior ao início da série
+        # (retorna [] na hora, antes do backoff). tentativas=1: não adianta
+        # repetir 4× uma resposta determinística (304 de sempre) — o backoff
+        # só atrasaria a variação de URL
+        return get_json(url, ignorar_404=True, tentativas=1)
+    except RuntimeError:
+        pass  # anomalia de 304 (ou falha de rede) -> tenta a variação abaixo
+    alternativa = url.replace("formato=json&", "")
+    if alternativa == url:
+        # sem o parâmetro não há variação: devolve o erro original
+        return get_json(url, ignorar_404=True)
+    return get_json(alternativa, ignorar_404=True)
 
 
 def _fim_de(ano: int) -> str:

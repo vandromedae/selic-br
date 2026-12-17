@@ -2,11 +2,14 @@
 
 Somente-leitura sobre `dados/processado/` e `dados/bruto/*/texto/`:
 
-- atas do Copom: 47 atas, 1.133 trechos, contagens por tema;
-- discursos: 1.556 índices, 46 textos, 926 trechos em 45 documentos,
+- atas do Copom: 48 atas, 1.153 trechos, contagens por tema;
+- discursos: 1.557 índices, 46 textos, 926 trechos em 45 documentos,
   ruído/formato calibrados, autores;
 - silêncios: "swap" e "swap cambial" = 0 nos dois corpora;
 - cobertura temporal das séries analíticas.
+
+Atualização de 16/12/2026 (Frente 1): 283ª ata e discurso 1772 entraram
+no corpus — os contadores acima são daí.
 """
 from __future__ import annotations
 
@@ -35,14 +38,17 @@ def dt():
 
 # ------------------------------------------------------------ atas
 class TestCorpusAtas:
-    def test_47_atas_de_2021_a_2026(self):
+    def test_48_atas_de_2021_a_2026(self):
+        # 48 = 47 + a 283ª (8–9/12/2026, ata de 15/12/2026), coletada em
+        # 16/12/2026 na atualização da Frente 1
         atas = pd.read_csv("dados/processado/copom_atas.csv")
-        assert len(atas) == 47
+        assert len(atas) == 48
         assert sorted(atas.ano.unique()) == [2021, 2022, 2023, 2024, 2025,
                                              2026]
 
-    def test_1133_trechos(self, ct):
-        assert len(ct) == 1133
+    def test_1153_trechos(self, ct):
+        # 1.133 (282ª) + 20 trechos novos da 283ª
+        assert len(ct) == 1153
 
     def test_risco_fiscal_sobe_de_21_para_28(self, ct):
         s = ct[ct.tema == "risco fiscal"].groupby("ano").size()
@@ -55,20 +61,22 @@ class TestCorpusAtas:
         assert s[2025] == 44
 
     def test_juro_real_ex_ante_uma_vez(self, ct):
-        # "juro real ex ante", 1 vez nas 47 atas (README)
+        # "juro real ex ante", 1 vez nas 48 atas (README)
         assert int((ct.tema == "juro real ex ante").sum()) == 1
 
     def test_silencio_do_swap_nas_atas(self):
-        # "swap" aparece 0 vezes (minúsculo) no texto bruto das 47 atas
+        # "swap" aparece 0 vezes (minúsculo) no texto bruto das 48 atas
         for p in (BRUTO / "copom" / "texto").glob("*.txt"):
             assert "swap" not in p.read_text(encoding="utf-8"), p.name
 
 
 # -------------------------------------------------------- discursos
 class TestCorpusDiscursos:
-    def test_1556_discursos_no_indice(self):
+    def test_1557_discursos_no_indice(self):
+        # 1.556 + o discurso 1772 (26/11/2026, Picchetti na ASBA-BCBS),
+        # aparecido na coleta de 16/12/2026
         ind_disc = pd.read_csv("dados/processado/discursos_indice.csv")
-        assert len(ind_disc) == 1556
+        assert len(ind_disc) == 1557
         assert ind_disc.ano.min() == 2002
         assert ind_disc.ano.max() == 2026
 
@@ -151,7 +159,10 @@ def pct():
 
 class TestComparacaoCorpora:
     @pytest.mark.parametrize("tema, disc_pct, atas_pct", [
-        ("risco externo", 31, 20),
+        # participações publicadas no README (L324–326) com o corpus da
+        # atualização de 16/12/2026: a 283ª entrou sem trecho de risco
+        # externo e diluiu 20% -> 19,3% nas atas (discursos intactos)
+        ("risco externo", 31, 19),
         ("mercado financeiro", 24, 19),
         ("risco fiscal", 3, 11),      # discursos 3% vs atas 11% (README)
         ("credibilidade", 2, 10),
