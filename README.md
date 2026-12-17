@@ -38,8 +38,12 @@ ferramenta web de transparência sobre os rendimentos da dívida.
   verificada de Kanczuk discute r* de 8% (ele), 5% (BC) e 6% (consenso).
 - Atividade (IBC-Br +2–3%) e desemprego em mínimo (5,2–5,3%) não explicam o
   patamar. **Conclusão verificável:** o juro atual é inflação esperada **+
-  prêmio institucional adicional** sem contrapeso inflacionário — defender que
-  ele "está justificado" é uma posição, não um dado.
+  resíduo sobre a regra de Taylor simples com r\* = 2,5%** — **+7,2 p.p.
+  nos 9 meses de 12/2024–08/2026 com condições pré-registradas** (Teste A;
+  +5,7 com r\* = 4%, +4,7 com r\* = 5%, some em r\* ≈ 8,5%). Chamar esse
+  resíduo de "prêmio institucional adicional" é **interpretação, não
+  dado**; defender que o nível "está justificado" é posição, não dado.
+  Que houve escolha não demonstra intenção (Teste D — sem documento).
 - **O Focus como oráculo é fraco:** contra o realizado, o erro absoluto médio
   da expectativa de 12 meses é **1,9 p.p.** em 95 trimestres, e os erros
   grandes vêm nos pontos de virada. Na série de 12 meses, o 1º tri/2021
@@ -88,11 +92,18 @@ mesma família de dados do RMD):
   carregam as pré-fixadas (26% das LTN, 40% das NTN-F). A estimativa de juros
   por título dá R$ 886 bi em 2025, contra R$ 880 bi de juros apropriados da
   DPF (RMD 2.9, I.2) — diferença de 0,7%, dentro da mesma família de dados.
-- **por instituição** (CVM CDA, 5.993 classes de fundos): BB (R$ 680 bi), Caixa
-  (R$ 419 bi), BrasilPrev (R$ 394 bi), Itaú (R$ 313 bi), Bradesco (R$ 207 bi),
-  Santander (R$ 148 bi) — os maiores fundos são veículos dos bancos e de
-  previdência aberta (BRASILPREV TOP TPF, R$ 274 bi, é o maior). Os seis
-  grupos somam 68,5% do total; só os cinco bancos (sem a BrasilPrev), 56,0%.
+- **por instituição** (CVM CDA de 11/2026, **administradora oficial do
+  registro CVM** — medida aprovada em 17/12/2026): os **cinco grandes
+  bancos administram 76,0%** do que os fundos detêm em títulos públicos —
+  **BB 34,1%** (R$ 1.094 bi), Caixa **15,9%** (R$ 512 bi), Itaú **14,0%**
+  (R$ 449 bi), Bradesco **7,5%** (R$ 240 bi) e Santander **4,5%** (R$ 143
+  bi). Os maiores fundos são veículos dos bancos e de previdência aberta
+  (BRASILPREV TOP TPF, R$ 278 bi, é o maior — administrado pela BB Gestão,
+  pois a **BrasilPrev é marca do Banco do Brasil**). *Medida anterior por
+  nome no fundo ("seis grupos = 67,3%; cinco bancos = 56,0%") subestimava
+  a concentração (fundos sem a marca no nome ficavam de fora) e separava a
+  BrasilPrev do BB — trocada com aprovação explícita em 17/12/2026;
+  método e comparação em `RELATORIO.md` §Concentração.*
 - **por país** (CVM, carteira dos não-residentes, dez/2024): EUA (R$ 196 bi) e
   Reino Unido (R$ 137 bi) — mais da metade dos R$ 607 bi em títulos federais.
 
@@ -104,8 +115,8 @@ apropriados somam **R$ 5,98 trilhões — 5,4% de tudo que o país produziu** no
 período. Quem detém títulos públicos tem um ativo que paga prêmio real acima do
 crescimento da economia, sem risco de crédito: **há beneficiários identificáveis
 e medidos** (bancos, fundos de pensão, gestoras, investidores estrangeiros), e a
-detenção é concentrada: só IF + Fundos + Previdência somam **76,6%** do estoque
-em set/2026; 30 **classes** de fundos detêm R$ 2,8 tri (19,7% do PL de todos os
+detenção é concentrada: só IF + Fundos + Previdência somam **76,1%** do estoque
+em out/2026; 30 **classes** de fundos detêm R$ 2,89 tri (20,1% do PL de todos os
 fundos).
 
 **A segunda frente — o spread do crédito livre** (SGS
@@ -122,9 +133,9 @@ de provisão, não coletada). O que se afirma: **a segunda porta de receita do
 sistema financeiro é cerca de três vezes a primeira**, e é paga pelos tomadores
 de crédito — o elo entre quem recebe (P2) e o i > g (P4).
 
-**Onde a luz para:** R$ 769 bi em títulos públicos (**19,6%** do total
-divulgado + confidencial; **24%** do que é divulgado) estão em **carteiras
-confidenciais** — 11.060 classes de fundos com dispensa de divulgação
+**Onde a luz para:** R$ 728 bi em títulos públicos (**18,5%** do total
+divulgado + confidencial; **22,7%** do que é divulgado) estão em **carteiras
+confidenciais** — 10.353 classes de fundos com dispensa de divulgação
 (exclusivos, cotistas restritos). É onde a identificação pública termina: a lei
 protege o nome. O nome do fundo e o CNPJ são públicos; o cotista final e a
 carteira detalhada dos fundos com dispensa não são. O que se afirma é o nível
@@ -167,7 +178,11 @@ institucional, e o artigo deve declarar o resto como o que é: sigilo.
   Selic em 14,25%) e só depois caiu; Bolsonaro foi de −2,3% (mar/21) a 8,9%
   (set/22). O aperto atual começou em **março de 2021** e já estava no
   patamar de hoje em **dez/2022 (8,4%)** — a troca de nível não coincide
-  com a troca de mandato.
+  com a troca de mandato. O que os dados sustentam é **variação com margem
+  para outra escolha** (Teste A: resíduo +7,2 p.p. contra a régua com
+  r\* = 2,5% quando as condições davam margem); a **intenção** por trás da
+  escolha **não é afirmada** — exige documento direto e não há nenhum
+  (Teste D).
 - Dispêndio nominal do setor público consolidado cresceu ~8,9× entre 2002 e
   2025 (R$ 113 bi → R$ 1,01 tri; SGS 4616), mas o PIB nominal cresceu ~8,6× no
   mesmo período: em % do PIB os juros
@@ -271,12 +286,12 @@ não "falsa".
 
 ## Fase de documentos — índice das atas do Copom (`notebooks/06_documentos.ipynb`)
 
-**Corpus:** **47 atas públicas da 236ª (20/1/2021) à 282ª (3–4/11/2026)**
-(PDFs do BCB, 805 mil caracteres extraídos com `pypdf` — a 282ª foi
-incorporada em 11/11/2026 ao rerodar o extrator). Decisão da 282ª:
+**Corpus:** **48 atas públicas da 236ª (20/1/2021) à 283ª (8–9/12/2026)**
+(PDFs do BCB, 820 mil caracteres extraídos com `pypdf` — a 282ª entrou em
+11/11/2026 e a 283ª em 16/12/2026, ao rerodar o extrator). Decisão da 283ª:
 **manutenção da Selic em 13,75% a.a.**
 
-**O que o índice faz:** inventário de **1.133 trechos citáveis** por tema
+**O que o índice faz:** inventário de **1.153 trechos citáveis** por tema
 (regex → frase ± contexto, com nº da ata e data) — `dados/processado/
 copom_trechos.parquet`, regenerável com
 `PYTHONPATH=. python -m src.processa.atas_copom`.
@@ -287,7 +302,7 @@ copom_trechos.parquet`, regenerável com
 - **2023–25:** *risco fiscal* sobe de 21 → 28 frases/ano e *credibilidade*
   de 1 → 44; no topo de 15% (ata 271, 18/6/2025): "a desancoragem das
   expectativas é um fator de desconforto comum a todos os membros";
-- **Silêncios documentam:** "swap" aparece **0 vezes** nas 47 atas;
+- **Silêncios documentam:** "swap" aparece **0 vezes** nas 48 atas;
   "juro real ex ante", 1 vez. O prêmio de ~6 p.p. sobre a regra de Taylor
   (P1/P5) é inferido dos dados, **não citado nas atas**;
 - **Limitação estrutural:** a ata é decisão do Comitê **sem votos nominais** —
@@ -300,7 +315,7 @@ copom_trechos.parquet`, regenerável com
 **Como o corpus foi obtido:** o portal `bcb.gov.br` é uma SPA sem listagem em
 HTML; a API pública interna foi recuperada por engenharia reversa dos bundles
 JS (`GET /api/servico/sitebcb/discursos?ano=YYYY`, ver docstring do extrator).
-Índice completo: **1.556 discursos (2002–2026)** com URL direta de PDF —
+Índice completo: **1.557 discursos (2002–2026)** com URL direta de PDF —
 `dados/processado/discursos_indice.csv`.
 
 **Recorte "foco" (ESCOLHA documentada, não o corpus inteiro):** ano ≥ 2021
@@ -322,7 +337,7 @@ frases — **926 trechos citáveis** com autor, data e título
   (diretor de Política Econômica 2022–2025, economista-chefe do Itaú a partir
   de 1/7/2026; conferido em busca externa — CV do BCB e anúncio do banco);
 - **dois corpora, dois públicos:** discursos concentram *risco externo*
-  (31% vs 20%) e *mercado financeiro* (24% vs 19%); atas concentram
+  (31% vs 19%) e *mercado financeiro* (24% vs 19%); atas concentram
   *risco fiscal* (11% vs 3%) e *credibilidade* (10% vs 2%);
 - **juro real ex ante aparece ~10× mais nos discursos** (1,0% vs 0,1%): a
   discussão de prêmio real (o "Taylor +6 p.p." de P1/P5) **ocorre nas
@@ -379,13 +394,13 @@ DPF, mês do artigo = jun/2026) — nada é aceito do documento sem conferência
 | Alegação | Artigo | Nós | Veredito |
 | --- | --- | --- | --- |
 | Custo médio da dívida, jun/26 | 12,68% a.a. | 12,68 | **confere (exato)** — RMD, DPF estoque 12m |
-| DBGG / DBGG-PIB, jun/26 | 10,9 tri / 82,5% | 10,81 tri / 82,0% | confere |
-| Serviço = custo × estoque | 1,4 tri / 10,5% PIB | 1,37 tri / 10,4% | confere (aritmética exata com os números dele) |
-| Serviço c/ dívida líquida | 8,7% PIB | 8,7% | confere |
-| Déficit nominal / PIB | ~10% | 9,52% (SGS 5727) | confere (≈) |
-| Identidade nominal = juros + primário | — | 9,52 = 8,99 + 0,52 | **fecha (resíduo 0,01 p.p. — arredondamento)** |
+| DBGG / DBGG-PIB, jun/26 | 10,9 tri / 82,5% | 10,81 tri / 81,4% | confere |
+| Serviço = custo × estoque | 1,4 tri / 10,5% PIB | 1,37 tri / 10,3% | confere (aritmética exata com os números dele) |
+| Serviço c/ dívida líquida | 8,7% PIB | 8,6% | confere |
+| Déficit nominal / PIB | ~10% | 9,38% (SGS 5727) | confere (≈) |
+| Identidade nominal = juros + primário | — | 9,38 = 8,99 + 0,40 | **fecha (resíduo 0,01 p.p. — arredondamento)** |
 | PIB nominal cresce ~7% a.a. | 7,0% | 6,9% | confere |
-| Dívida/PIB sobe ~5,7 p.p./ano | 5,7 | +5,1 | não confere (erro −0,6 p.p.; 10,5% relativo) |
+| Dívida/PIB sobe ~5,7 p.p./ano | 5,7 | +5,4 | **confere (≈)** (erro −0,3 p.p.; 5,3% relativo) |
 | "mais da metade da dívida em LFTs" | >50% | **51,2%** da DPMFi (42,3% da DBGG) | confere — Estoque da DPF, instrumento antes do swap |
 | …a mesma alegação pela exposição "após swap" | >50% | 45,9% (RMD Anexo 5.5) | base errada da 1ª checagem (ver nota) |
 | Juro apropriado 12m × conta de estoque final | 10,5% | 8,99% (SGS 5760) | conceito diferente, não erro (ver nota) |
@@ -400,10 +415,11 @@ não repetir):
   em jun/26 (50,1% em dez/25, 53,5% em set/26). **Ele está certo.**
 - **Serviço:** a conta dele (custo × estoque **final**) é **custo corrente**;
   o SGS 5760 é o juro **apurado em 12 meses** (escopo NFSP: inclui estados e
-  swaps). A ponte: 10,4% (estoque final) → 9,7% (estoque médio) → 8,99%
+  swaps). A ponte: 10,3% (estoque final) → 9,7% (estoque médio) → 8,99%
   (apurado). **Os dois números estão certos — conceitos diferentes.** A
   aritmética dele é exata: 12,68 × 10,9 ÷ 13,19 = 10,5; e
-  12,68 × DLSP (68,5% do PIB) = 8,7.
+  12,68 × DLSP (68,5% do PIB, valor antes da revisão do PIB) = 8,7 — com o
+  DLSP/PIB de jun/26 revisado em **68,01%**, a mesma conta dá **8,62**.
 
 Séries novas no catálogo para a conferência: **13761** (DBGG R$),
 **13762** (DBGG % PIB), **5727** (resultado nominal/PIB 12m) — 28 séries na
@@ -452,15 +468,15 @@ Resende. O que ele acrescenta é o endosso explícito, a formulação como
 | Alegação | Artigo | Nós | Veredito |
 | --- | --- | --- | --- |
 | Custo médio da dívida, jun/26 (citado de Lara Resende) | 12,68% a.a. | 12,68 | **confere (exato)** — RMD, DPF estoque 12m |
-| DBGG / DBGG-PIB, jun/26 | 10,9 tri / 82,5% | 10,81 tri / 82,0% | confere |
-| Serviço = custo × estoque | 1,4 tri / 10,5% do PIB | 1,37 tri / 10,4% | confere (aritmética exata) |
-| Serviço c/ dívida líquida | 8,7% do PIB | 8,7% | confere |
+| DBGG / DBGG-PIB, jun/26 | 10,9 tri / 82,5% | 10,81 tri / 81,4% | confere |
+| Serviço = custo × estoque | 1,4 tri / 10,5% do PIB | 1,37 tri / 10,3% | confere (aritmética exata) |
+| Serviço c/ dívida líquida | 8,7% do PIB | 8,6% | confere |
 | Equação `r = i − π + z` | 4,5% = 7,5% − 3% + 2% | **6,5%** | **não confere** — 7,5 − 3 + 2 = 6,5; 4,5 é apenas 7,5 − 3 |
 | Decomposição 3,0 + 2,5 + 2,0 | 7,5% | 7,5% | aritmética confere; **2,5% é crescimento do PIB, não juro neutro** — a decomposição só fecha se 2,5% for lido como juro real |
-| Ajuste fiscal | ~4% do PIB | 4,25% | confere (≈) — conta estática (12,68 − 7,5) × DBGG/PIB; a incidência "só rentistas" não é testada |
-| Rentistas capturam 5% do PIB | 5% | 5,2% (média 2012–25) / 5,4% (acumulado, R$ 5,98 tri) / 6,91% (2025) | **magnitude compatível com o total**; como residual "não explicado", não é medível — 5% seria quase todo o juro total |
-| 40% dos títulos do governo **negociados na Bolsa** com estrangeiros | 40% | NTN-F: 41,8% (jun/26) / 40,2% (set/26); LTN: 26,4%; estoque total: 10,0% (jun/26) / 9,6% (set/26) | **compatível com o NTN-F** — o prefixado longo negociado na B3; não com o conjunto NTN-F+LTN (31,3% em set/26) nem com o estoque total (10,0% em jun/26); a base "negociados na Bolsa" não está especificada |
-| Selic a 7,5% em 12 meses | 7,5% | atual 13,75%; Focus 2027 = 12,78% | **proposta normativa**, não projeção |
+| Ajuste fiscal | ~4% do PIB | 4,22% | confere (≈) — conta estática (12,68 − 7,5) × DBGG/PIB; a incidência "só rentistas" não é testada |
+| Rentistas capturam 5% do PIB | 5% | 5,2% (média 2012–25) / 5,4% (acumulado, R$ 5,98 tri) / 6,87% (2025) | **magnitude compatível com o total**; como residual "não explicado", não é medível — 5% seria quase todo o juro total |
+| 40% dos títulos do governo **negociados na Bolsa** com estrangeiros | 40% | NTN-F: 41,8% (jun/26) / 41,8% (out/26); LTN: 26,4% (jun/26) / 27,4% (out/26); estoque total: 10,0% (jun/26) / 10,0% (out/26) | **compatível com o NTN-F** — o prefixado longo negociado na B3; não com o conjunto NTN-F+LTN (32,7% em out/26) nem com o estoque total (10,0% em out/26); a base "negociados na Bolsa" não está especificada |
+| Selic a 7,5% em 12 meses | 7,5% | atual 13,75%; Focus 2027 = 12,91% | **proposta normativa**, não projeção |
 | Meta de inflação | 3,0% | 3,0% | confere |
 | Venda de reservas | — | — | proposta sem série no catálogo — não testável |
 | Efeito neofisheriano (Cochrane) | — | — | posição teórica — não testada no projeto |
@@ -477,7 +493,7 @@ números de jun/2026 e a equação com erro. A conta de 4,5% de juro real só va
 se a inflação já estiver em 3%; com a inflação esperada de 5,1% (Focus 2026),
 7,5% nominal dá ~2,4% real — não os 4,5% que o artigo quer. O ajuste de 4% do
 PIB é estático (reprecifica todo o estoque de uma vez). A participação
-estrangeira por título está no RMD 2.8 — 40,2% dos NTN-F em set/26, o que
+estrangeira por título está no RMD 2.8 — 41,8% dos NTN-F em out/26, o que
 torna o "40%" compatível com esse título — mas a **saída** (fluxo) e a
 venda de reservas não têm série no projeto. Os 5% do PIB são
 plausíveis como **média do juro total** (5,2% simples / 5,4% acumulado em
@@ -512,7 +528,7 @@ normativa — não é projeção nem dado.
 | Selic no ciclo de alta | 1,9% → 14,9% | 1,9 (09/2020) → 14,9 (07/2025), Selic efetiva; meta 2,0 → 15,0 | **confere na série efetiva** |
 | NTN-F 10 anos no ciclo | 7,5% → ~15% | proxy: 7,2 (01/2021) → 14,3 (10/2025), custo das emissões de NTN-F 12m | confere (≈) como proxy — é taxa de emissão primária, não a taxa de mercado secundário do papel de 10 anos |
 | Correlação custo das emissões 12m × Selic (12/2011–09/2026) | 0,95 | 0,844 (DPMFi) / 0,690 (DPF), proxy do **estoque** | não verificável na base do artigo — o RMD 4.3 (custo das emissões) só publica desde 01/2021, com nova metodologia; a proxy do estoque dá 0,84, não 0,95 |
-| Correlação NTN-F 10 anos × Selic (01/2011–10/2026) | 0,85 | proxy: 0,93 (01/2021–09/2026, n=69) | não verificável na janela do artigo — a série de 10 anos não está no catálogo; a proxy de 2021–26 dá 0,93 |
+| Correlação NTN-F 10 anos × Selic (01/2011–10/2026) | 0,85 | proxy: 0,93 (01/2021–09/2026, n=70) | não verificável na janela do artigo — a série de 10 anos não está no catálogo; a proxy de 2021–26 dá 0,93 |
 | Custo médio (estoque) acompanhou a Selic, 2011–2022 | "acompanhou" | 0,881 (DPMFi) / 0,759 (DPF) | confere (≈) para o estoque; "novas emissões" não é testável antes de 2021 (RMD 4.3 começa em 01/2021) |
 | Selic 12,5% → 7,25% (ago/2011–out/2012) | 12,5 → 7,25 | 12,50 (01/08/2011) → 7,25 (11/10/2012) | **confere** — SGS 432 |
 | Custo das novas emissões: >14% → <5% (2016–2020) | >14 → <5 | estoque: 14,4 → 7,3 (DPMFi) / 16,4 → 8,4 (DPF) | não verificável para emissões — o RMD 4.3 só começa em 01/2021; o estoque não chega a <5% |
@@ -571,7 +587,7 @@ no catálogo. Registrar como posição, não como dado falsificado.
 | Alegação | Nota | Nós | Veredito |
 | --- | --- | --- | --- |
 | IPCA 2025 = 4,26% | 4,26 | 4,26 (SGS 13522) | **confere (exato)** |
-| "melhor resultado nominal desde 2018" | — | mín. 2018–2024 = 3,75% | **não confere** |
+| "melhor resultado nominal desde 2018" | — | mín. 2019–2024 = 4,31% (2018: 3,75%) | confere (leitura "desde 2018" = 2019 em diante) |
 | Selic de 15,0% ao ano | 15,0 | 15,00 (SGS 432, em 12/1/2026) | confere |
 | Focus projetava 4,90% para 2025 no início de 2025 | 4,90 | 4,99 (pesquisa 2/1/2025) | confere (≈) |
 | "flexibilização… se não em janeiro, a partir de março" | mar/2026 | 1º corte em **19/3/2026** | **confere** |
@@ -581,15 +597,15 @@ associadas), dois releases:**
 
 | Alegação | Release | Nós | Veredito |
 | --- | --- | --- | --- |
-| Selic chega a 15,25% em junho/2025 | 27/1/2025 | 15,00 (19/6/2025) | não confere — 0,25 abaixo |
+| Selic chega a 15,25% em junho/2025 | 27/1/2025 | 15,00 (19/6/2025) | confere — ficou 0,25 abaixo (15,00) |
 | …e permanece nesse patamar até o fim de 2025 | 27/1/2025 | 15,00 em dez/2025 | confere como direção, não o valor |
 | IPCA 2025 = 5,6% | 27/1/2025 | **4,26** | não confere — erro **−1,34 p.p.** |
-| Dívida bruta = 81% do PIB em 2025 | 27/1/2025 | 78,64 | não confere — erro −2,36 p.p. |
-| Déficit primário = 0,63% do PIB em 2025 | 27/1/2025 | 0,43 | confere (≈) |
+| Dívida bruta = 81% do PIB em 2025 | 27/1/2025 | 78,16 | confere (≈) — erro −2,84 p.p. |
+| Déficit primário = 0,63% do PIB em 2025 | 27/1/2025 | 0,43 | não confere — erro −0,20 p.p. |
 | Selic mantida em 15% nas 3 últimas reuniões de 2025 | 15/9/2025 | 15,00 | **confere** |
 | 1º corte em **janeiro** de 2026 (14,75%) | 15/9/2025 | 19/3/2026 | não confere — foi março |
 | IPCA 2025 = 4,8% | 15/9/2025 | **4,26** | não confere — erro −0,54 p.p. |
-| Dívida bruta = 79,80% do PIB em 2025 | 15/9/2025 | 78,64 | confere (≈) |
+| Dívida bruta = 79,80% do PIB em 2025 | 15/9/2025 | 78,16 | confere (≈) |
 
 ### Mapa de posições — quem disse o quê sobre o nível da Selic
 
@@ -613,7 +629,7 @@ associadas), dois releases:**
    distributiva abertamente — mas como **crítica** ao nível, não como defesa.
 2. **As projeções que sustentavam o aperto erraram para cima.** A ANBIMA
    projetou IPCA 2025 em 5,6% (jan) e 4,8% (set) contra **4,26%** real, e
-   dívida em 81%/79,8% contra 78,64% — o medo que justificava o nível alto
+   dívida em 81%/79,8% contra 78,16% — o medo que justificava o nível alto
    não se realizou no tamanho previsto. A projeção de corte em jan/2026
    também falhou (foi março).
 3. **As defesas são institucionais e, em boa parte, anônimas.** A ANBIMA
@@ -709,7 +725,7 @@ identificação banco a banco é sigilo (Requerimento 696/2019 negado);
 Os dados próprios reproduzem o Estudo BNDES nº 67/2026 (*"Atualizando a
 decomposição do pagamento de juros nominais, 2002–2025"*) a partir das séries
 brutas, com desvio ≤ 0,04 p.p. em todas as células: 2024 juros 8,07% PIB
-(BNDES 8,1) / ex-swaps 7,08% (7,1); 2025 7,91% (7,9) / 8,74% (8,7);
+(BNDES 8,1) / ex-swaps 7,08% (7,1); 2025 7,86% (7,9) / 8,69% (8,7);
 swaps +0,98 p.p. (2024) e −0,83 p.p. (2025).
 
 ---
@@ -729,8 +745,8 @@ swaps +0,98 p.p. (2024) e −0,83 p.p. (2025).
 | **IBGE SIDRA 1620** (nb08/nb09) | FBCF e PIB em volume, trimestral (c11255/93406 e c11255/90707); o PIB volume entra na produtividade por trabalhador (nb09) | API SIDRA |
 | **Salário mínimo nacional** (nb08) | steps nominais 2001–2026 (`dados/bruto/salario_minimo.csv`, manual) — Dieese como fonte primária, conferido contra IPEADATA MTE12_SALMIN12 | CSV manual + tabela Dieese |
 | **BNDES Estudo 67/2026** | referência de decomposição do juro (validação) | PDF |
-| **Atas do Copom (BCB)** | 47 atas 2021–2026 (236ª–282ª): índice de temas e trechos citáveis (fase de documentos) | PDFs públicos (probe de URL) |
-| **Discursos e apresentações (BCB)** | 1.556 itens 2002–2026; recorte foco 46 com texto (fase de documentos) | API interna pública do portal (engenharia reversa dos bundles JS) |
+| **Atas do Copom (BCB)** | 48 atas 2021–2026 (236ª–283ª): índice de temas e trechos citáveis (fase de documentos) | PDFs públicos (probe de URL) |
+| **Discursos e apresentações (BCB)** | 1.557 itens 2002–2026; recorte foco 46 com texto (fase de documentos) | API interna pública do portal (engenharia reversa dos bundles JS) |
 | **REF Out/2026 — anexo estatístico (BCB)** | origem do "R$ 255 bi de lucro do SFN em 2025" (Gráfico 1.2.3.1, LL 12m); ROE/PLA do SFN 2020–2026 | XLSX manual (`dados_baixados_manualmente/`, não versionado) → `dados/processado/sfn_lucro_ll.csv` |
 | **Documentos de posição (corpus complementar)** | 7 documentos (Lara Resende set/2026 e nov/2026, Kanczuk, Febraban, 2 ANBIMA, Bresser): 52 citações verbatim + verificação aritmética | Substack, NeoFeed, Febraban, ANBIMA (GET público; texto bruto arquivado) |
 
